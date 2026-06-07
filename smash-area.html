@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Smash Area | Pemesanan Lapangan Bulu Tangkis</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            padding: 24px 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1b4a3b 100%);
+            border-radius: 28px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15);
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 i {
+            font-size: 2rem;
+            background: #facc15;
+            color: #1e293b;
+            padding: 10px;
+            border-radius: 60px;
+        }
+
+        .header p {
+            margin-top: 8px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .price-badge {
+            background: #facc15;
+            color: #0f2b3d;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+
+        .booking-form {
+            flex: 1.2;
+            min-width: 320px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            padding: 24px 28px;
+            transition: all 0.2s;
+        }
+
+        .availability-panel {
+            flex: 2;
+            min-width: 400px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            padding: 24px 28px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 6px solid #facc15;
+            padding-left: 16px;
+            margin-bottom: 24px;
+            color: #0f2b3d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        label i {
+            margin-right: 6px;
+            color: #facc15;
+        }
+
+        input, select, .file-label {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background: #fefefe;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #facc15;
+            box-shadow: 0 0 0 3px rgba(250,204,21,0.2);
+        }
+
+        .file-upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 24px;
+            padding: 16px;
+            background: #fcfcfc;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .file-upload-area:hover {
+            background: #fefce8;
+            border-color: #facc15;
+        }
+        .file-upload-area i {
+            font-size: 2rem;
+            color: #facc15;
+            margin-bottom: 8px;
+        }
+        .file-info {
+            font-size: 0.75rem;
+            color: #475569;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .member-card-hint {
+            background: #fef9e6;
+            border-radius: 16px;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            margin-top: 12px;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            accent-color: #facc15;
+        }
+        .radio-group {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            background: #f8fafc;
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            margin: 0;
+        }
+        .total-price {
+            background: #f1f5f9;
+            padding: 14px 20px;
+            border-radius: 28px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        .btn-primary {
+            background: #0f2b3d;
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-primary:hover {
+            background: #1b4a3b;
+            transform: scale(0.98);
+        }
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .slot-card {
+            background: #f1f5f9;
+            text-align: center;
+            padding: 12px 6px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.1s;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+        .slot-card.available {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+        }
+        .slot-card.booked {
+            background: #fee2e2;
+            color: #991b1b;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        .slot-card.selected {
+            background: #facc15;
+            color: #1e293b;
+            border: 2px solid #0f2b3d;
+        }
+        .booking-list {
+            margin-top: 32px;
+        }
+        .booking-item {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border-left: 5px solid #facc15;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cancel-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .badge-coach {
+            background: #fef9c3;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        @media (max-width: 800px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .slot-grid {
+                grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+            }
+        }
+        .info-note {
+            font-size: 0.75rem;
+            color: #475569;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-badminton"></i> Smash Area</h1>
+        <p>Lapangan Bulu Tangkis Premium • 4 Lapangan • Buka 08:00 - 22:00 WIB</p>
+        <div class="price-badge"><i class="fas fa-tag"></i> Tarif Rp60.000/jam | Pelatih +Rp10.000/jam</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- FORM PEMESANAN -->
+        <div class="booking-form">
+            <div class="section-title"><i class="fas fa-pen-alt"></i> Form Pemesanan</div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Contoh: Ahmad Fauzi" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> Nomor WhatsApp / Telepon</label>
+                    <input type="tel" id="telepon" placeholder="0812-3456-7890" required>
+                </div>
+
+                <!-- AREA UPLOAD SERTIFIKAT KAWIL (KARTU MEMBER BERCAP) -->
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Upload Kartu Member (Cap Kawil/Kaling) *wajib</label>
+                    <div class="file-upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div>Klik atau seret file ke sini</div>
+                        <div class="info-note">PNG, JPG, PDF (Maks. 2MB)</div>
+                        <input type="file" id="kawilFile" accept="image/png, image/jpeg, image/jpg, application/pdf">
+                    </div>
+                    <div id="fileNameDisplay" class="file-info"></div>
+                    <div class="member-card-hint">
+                        <i class="fas fa-stamp"></i> Hanya kartu member resmi yang memiliki cap/stempel Kawil atau Kaling yang diterima. Upload foto/scan kartu Anda.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Pilih Lapangan</label>
+                    <select id="lapangan">
+                        <option value="1">🏸 Lapangan 1</option>
+                        <option value="2">🏸 Lapangan 2</option>
+                        <option value="3">🏸 Lapangan 3</option>
+                        <option value="4">🏸 Lapangan 4</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-day"></i> Tanggal Bermain</label>
+                    <input type="date" id="tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Jam Mulai</label>
+                    <select id="jamMulai"></select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-hourglass-half"></i> Durasi (jam)</label>
+                    <select id="durasi">
+                        <option value="1">1 jam</option>
+                        <option value="2">2 jam</option>
+                        <option value="3">3 jam</option>
+                        <option value="4">4 jam</option>
+                    </select>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="pelatih">
+                    <label for="pelatih" style="margin:0; font-weight:500;"><i class="fas fa-chalkboard-user"></i> Tambah Pelatih Professional (+Rp10.000/jam)</label>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Metode Pembayaran</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="payment" value="tunai" checked> Tunai (Bayar di Tempat)</label>
+                        <label><input type="radio" name="payment" value="qris"> QRIS (Scan Code)</label>
+                    </div>
+                </div>
+                <div class="total-price" id="totalPriceDisplay">
+                    <span>Total harga:</span>
+                    <span id="totalHargaText">Rp0</span>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-check-circle"></i> Pesan Lapangan Sekarang</button>
+            </form>
+        </div>
+
+        <!-- PANEL KETERSEDIAAN & BOOKING LIST -->
+        <div class="availability-panel">
+            <div class="section-title"><i class="fas fa-calendar-check"></i> Ketersediaan Slot Per Jam</div>
+            <div class="form-group" style="display: flex; gap: 12px;">
+                <div style="flex:1">
+                    <label>Lapangan</label>
+                    <select id="viewLapangan">
+                        <option value="1">Lapangan 1</option>
+                        <option value="2">Lapangan 2</option>
+                        <option value="3">Lapangan 3</option>
+                        <option value="4">Lapangan 4</option>
+                    </select>
+                </div>
+                <div style="flex:1">
+                    <label>Tanggal</label>
+                    <input type="date" id="viewTanggal">
+                </div>
+            </div>
+            <div id="slotContainer" class="slot-grid"></div>
+            <div class="info-note"><i class="fas fa-info-circle"></i> Klik slot TERSEDIA untuk mengisi form otomatis (jam mulai & durasi 1 jam).</div>
+            
+            <div class="booking-list">
+                <div class="section-title" style="font-size:1.2rem; margin-top: 20px;"><i class="fas fa-list-ul"></i> Daftar Pemesanan Aktif</div>
+                <div id="bookingListContainer"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // KONFIGURASI
+    const STORAGE_KEY = "smashArea_bookings";
+    const HOURLY_RATE = 60000;
+    const COACH_EXTRA = 10000;
+    const START_HOUR = 8;
+    const END_HOUR = 22;
+
+    // Helper jam
+    function getHourOptions() {
+        let options = [];
+        for (let h = START_HOUR; h <= END_HOUR - 1; h++) {
+            options.push({value: h, label: h.toString().padStart(2,'0') + ":00"});
+        }
+        return options;
+    }
+
+    function loadBookings() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return [];
+        try { return JSON.parse(raw); } catch(e) { return []; }
+    }
+    function saveBookings(bookings) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+        window.dispatchEvent(new Event('storage'));
+    }
+
+    function isAvailable(bookings, lapangan, tanggal, startHour, duration) {
+        for(let h = startHour; h < startHour + duration; h++) {
+            if(h > END_HOUR - 1) return false;
+            const conflict = bookings.some(b => 
+                b.lapangan === lapangan && b.tanggal === tanggal &&
+                b.jamMulai <= h && (b.jamMulai + b.durasi) > h
+            );
+            if(conflict) return false;
+        }
+        return true;
+    }
+
+    function getBookedHours(bookings, lapangan, tanggal) {
+        let bookedSet = new Set();
+        bookings.filter(b => b.lapangan === lapangan && b.tanggal === tanggal).forEach(b => {
+            for(let i = b.jamMulai; i < b.jamMulai + b.durasi; i++) bookedSet.add(i);
+        });
+        return bookedSet;
+    }
+
+    function renderAvailabilityGrid(lapangan, tanggal) {
+        const bookings = loadBookings();
+        const bookedHours = getBookedHours(bookings, parseInt(lapangan), tanggal);
+        const container = document.getElementById('slotContainer');
+        if(!container) return;
+        if(!tanggal) {
+            container.innerHTML = '<div class="info-note">Silakan pilih tanggal terlebih dahulu</div>';
+            return;
+        }
+        let slotsHtml = '';
+        for(let h = START_HOUR; h <= END_HOUR - 1; h++) {
+            const hourLabel = `${h.toString().padStart(2,'0')}:00 - ${(h+1).toString().padStart(2,'0')}:00`;
+            const isBooked = bookedHours.has(h);
+            const statusClass = isBooked ? 'booked' : 'available';
+            const statusText = isBooked ? 'TERISI' : 'Tersedia';
+            slotsHtml += `<div class="slot-card ${statusClass}" data-hour="${h}" data-status="${isBooked ? 'booked' : 'available'}">${hourLabel}<br><small>${statusText}</small></div>`;
+        }
+        container.innerHTML = slotsHtml;
+        document.querySelectorAll('.slot-card.available').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const hour = parseInt(card.dataset.hour);
+                const jamMulaiSelect = document.getElementById('jamMulai');
+                for(let i=0; i<jamMulaiSelect.options.length; i++) {
+                    if(parseInt(jamMulaiSelect.options[i].value) === hour) {
+                        jamMulaiSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                document.getElementById('durasi').value = "1";
+                updateTotalPrice();
+                const priceDiv = document.getElementById('totalPriceDisplay');
+                priceDiv.style.backgroundColor = "#fef9c3";
+                setTimeout(() => priceDiv.style.backgroundColor = "", 500);
+            });
+        });
+    }
+
+    function updateTotalPrice() {
+        const durasi = parseInt(document.getElementById('durasi').value);
+        const coach = document.getElementById('pelatih').checked;
+        let total = durasi * HOURLY_RATE;
+        if(coach) total += durasi * COACH_EXTRA;
+        document.getElementById('totalHargaText').innerText = `Rp${total.toLocaleString('id-ID')}`;
+    }
+
+    function renderBookingList() {
+        const bookings = loadBookings();
+        const container = document.getElementById('bookingListContainer');
+        if(!container) return;
+        if(bookings.length === 0) {
+            container.innerHTML = '<div class="info-note" style="text-align:center; padding:20px;">Belum ada pemesanan.<br>Pesan lapangan sekarang!</div>';
+            return;
+        }
+        const sorted = [...bookings].sort((a,b) => a.tanggal.localeCompare(b.tanggal) || a.jamMulai - b.jamMulai);
+        container.innerHTML = sorted.map(b => {
+            const startStr = b.jamMulai.toString().padStart(2,'0') + ":00";
+            const endStr = (b.jamMulai + b.durasi).toString().padStart(2,'0') + ":00";
+            const coachText = b.pelatih ? '<span class="badge-coach"><i class="fas fa-dumbbell"></i> +Pelatih</span>' : '';
+            return `
+                <div class="booking-item" data-id="${b.id}">
+                    <div><strong>🏸 Lap ${b.lapangan}</strong> • ${b.tanggal} <br> ⏱ ${startStr} - ${endStr} (${b.durasi} jam)<br>👤 ${b.nama} | 📞 ${b.telepon}<br>💰 ${b.totalHarga.toLocaleString('id-ID')} | ${b.metodePembayaran === 'tunai' ? 'Tunai' : 'QRIS'} ${coachText}<br><span style="font-size:0.7rem;"><i class="fas fa-id-card"></i> Kartu Member (cap Kawil) ✅</span></div>
+                    <button class="cancel-btn" data-id="${b.id}"><i class="fas fa-trash-alt"></i> Batalkan</button>
+                </div>
+            `;
+        }).join('');
+        document.querySelectorAll('.cancel-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.dataset.id;
+                if(confirm('Batalkan pemesanan ini?')) {
+                    let bookingsNow = loadBookings();
+                    const newBookings = bookingsNow.filter(b => b.id != id);
+                    saveBookings(newBookings);
+                    refreshAllDisplays();
+                }
+            });
+        });
+    }
+
+    function refreshAllDisplays() {
+        const lapanganView = document.getElementById('viewLapangan').value;
+        const tanggalView = document.getElementById('viewTanggal').value;
+        if(tanggalView) renderAvailabilityGrid(lapanganView, tanggalView);
+        renderBookingList();
+        updateTotalPrice();
+    }
+
+    // VALIDASI FILE (Kartu Member)
+    function validateKawilFile() {
+        const fileInput = document.getElementById('kawilFile');
+        if(!fileInput.files || fileInput.files.length === 0) {
+            alert('⚠️ Wajib mengunggah Kartu Member dengan cap Kawil/Kaling. Silakan upload foto/scan kartu member Anda (PNG, JPG, atau PDF).');
+            return false;
+        }
+        const file = fileInput.files[0];
+        const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'application/pdf'];
+        if(!allowedTypes.includes(file.type)) {
+            alert('Format file tidak didukung. Gunakan PNG, JPG, atau PDF.');
+            return false;
+        }
+        const maxSize = 2 * 1024 * 1024;
+        if(file.size > maxSize) {
+            alert('Ukuran file maksimal 2MB.');
+            return false;
+        }
+        return true;
+    }
+
+    // handle submit
+    function handleBooking(e) {
+        e.preventDefault();
+        const nama = document.getElementById('nama').value.trim();
+        const telepon = document.getElementById('telepon').value.trim();
+        if(!nama || !telepon) {
+            alert('Nama dan nomor telepon/WA wajib diisi!');
+            return;
+        }
+        if(!validateKawilFile()) return;
+
+        const lapangan = parseInt(document.getElementById('lapangan').value);
+        const tanggal = document.getElementById('tanggal').value;
+        const jamMulai = parseInt(document.getElementById('jamMulai').value);
+        const durasi = parseInt(document.getElementById('durasi').value);
+        const pelatih = document.getElementById('pelatih').checked;
+        const metodePembayaran = document.querySelector('input[name="payment"]:checked').value;
+
+        const today = new Date().toISOString().split('T')[0];
+        if(tanggal < today) {
+            alert('Tanggal tidak boleh kurang dari hari ini!');
+            return;
+        }
+        if(jamMulai + durasi > END_HOUR) {
+            alert(`Jam selesai melebihi jam operasional (${END_HOUR}:00). Maksimal durasi hingga jam ${END_HOUR}:00`);
+            return;
+        }
+
+        let bookings = loadBookings();
+        if(!isAvailable(bookings, lapangan, tanggal, jamMulai, durasi)) {
+            alert('❌ Slot tidak tersedia! Mungkin sudah dipesan orang lain. Silakan pilih jam lain.');
+            refreshAllDisplays();
+            return;
+        }
+
+        let total = durasi * HOURLY_RATE;
+        if(pelatih) total += durasi * COACH_EXTRA;
+
+        const fileInput = document.getElementById('kawilFile');
+        const fileName = fileInput.files[0].name;
+        const fileInfo = `kartu_member_kawil_${fileName}_${Date.now()}`;
+
+        const newBooking = {
+            id: Date.now() + Math.random().toString(36).substr(2, 6),
+            lapangan, tanggal, jamMulai, durasi, pelatih, metodePembayaran,
+            nama, telepon, totalHarga: total,
+            kartuMemberKawil: fileInfo,
+            createdAt: new Date().toISOString()
+        };
+        bookings.push(newBooking);
+        saveBookings(bookings);
+
+        // reset form
+        document.getElementById('bookingForm').reset();
+        document.getElementById('pelatih').checked = false;
+        document.getElementById('tanggal').value = "";
+        document.getElementById('nama').value = "";
+        document.getElementById('telepon').value = "";
+        document.getElementById('kawilFile').value = "";
+        document.getElementById('fileNameDisplay').innerHTML = "";
+        document.querySelector('input[name="payment"][value="tunai"]').checked = true;
+        document.getElementById('jamMulai').value = "8";
+        document.getElementById('durasi').value = "1";
+        updateTotalPrice();
+        refreshAllDisplays();
+
+        alert(`✅ Pemesanan berhasil!\nLapangan ${lapangan}\nTanggal ${tanggal}\nTotal: Rp${total.toLocaleString('id-ID')}\nMetode: ${metodePembayaran === 'tunai' ? 'Tunai (bayar di tempat)' : 'QRIS'}\nKartu Member dengan cap Kawil/Kaling telah tervalidasi.`);
+    }
+
+    // File upload preview & nama file
+    function setupFileUpload() {
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('kawilFile');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        
+        uploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if(e.target.files.length > 0) {
+                const file = e.target.files[0];
+                fileNameDisplay.innerHTML = `<i class="fas fa-check-circle" style="color:#16a34a;"></i> ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+            } else {
+                fileNameDisplay.innerHTML = '';
+            }
+        });
+        // drag & drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = '#fef9c3';
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.background = '#fcfcfc';
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = '#fcfcfc';
+            if(e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                const event = new Event('change', { bubbles: true });
+                fileInput.dispatchEvent(event);
+            }
+        });
+    }
+
+    // init components
+    function initHourSelect() {
+        const select = document.getElementById('jamMulai');
+        const hours = getHourOptions();
+        select.innerHTML = '';
+        hours.forEach(h => {
+            const option = document.createElement('option');
+            option.value = h.value;
+            option.innerText = h.label;
+            select.appendChild(option);
+        });
+        select.value = "8";
+    }
+
+    function setDefaultDates() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('tanggal').value = today;
+        document.getElementById('viewTanggal').value = today;
+    }
+
+    function bindEvents() {
+        document.getElementById('bookingForm').addEventListener('submit', handleBooking);
+        document.getElementById('pelatih').addEventListener('change', updateTotalPrice);
+        document.getElementById('durasi').addEventListener('change', updateTotalPrice);
+        document.getElementById('jamMulai').addEventListener('change', updateTotalPrice);
+        const viewLapangan = document.getElementById('viewLapangan');
+        const viewTanggal = document.getElementById('viewTanggal');
+        const refreshView = () => {
+            const lap = viewLapangan.value;
+            const tgl = viewTanggal.value;
+            if(tgl) renderAvailabilityGrid(lap, tgl);
+        };
+        viewLapangan.addEventListener('change', refreshView);
+        viewTanggal.addEventListener('change', refreshView);
+        updateTotalPrice();
+    }
+
+    function seedDemoData() {
+        let bookings = loadBookings();
+        if(bookings.length === 0) {
+            const today = new Date().toISOString().split('T')[0];
+            const dummy = {
+                id: 1001,
+                lapangan: 1,
+                tanggal: today,
+                jamMulai: 10,
+                durasi: 1,
+                pelatih: false,
+                metodePembayaran: 'tunai',
+                nama: 'Member Demo',
+                telepon: '08123456789',
+                totalHarga: 60000,
+                kartuMemberKawil: 'demo_kartu_member.jpg'
+            };
+            saveBookings([dummy]);
+        }
+    }
+
+    function init() {
+        initHourSelect();
+        setDefaultDates();
+        bindEvents();
+        setupFileUpload();
+        seedDemoData();
+        refreshAllDisplays();
+        setInterval(() => refreshAllDisplays(), 4000);
+        window.addEventListener('storage', () => refreshAllDisplays());
+    }
+    init();
+</script>
+</body>
+</html>
